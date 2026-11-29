@@ -1,0 +1,56 @@
+00900013 // 000  addi x0, x0, 9
+fff00093 // 004  addi x1, x0, -1
+40000113 // 008  addi x2, x0, 1024
+00100193 // 00c  addi x3, x0, 1
+80000237 // 010  lui x4, 0x80000
+123452b7 // 014  lui x5, 0x12345
+00001317 // 018  auipc x6, 1
+003103b3 // 01c  add x7, x2, x3
+40310433 // 020  sub x8, x2, x3
+003194b3 // 024  sll x9, x3, x3
+0030a533 // 028  slt x10, x1, x3
+0030b5b3 // 02c  sltu x11, x1, x3
+0030c633 // 030  xor x12, x1, x3
+003256b3 // 034  srl x13, x4, x3
+40325733 // 038  sra x14, x4, x3
+003167b3 // 03c  or x15, x2, x3
+00317833 // 040  and x16, x2, x3
+0010a893 // 044  slti x17, x1, 1
+0010b913 // 048  sltiu x18, x1, 1
+fff14993 // 04c  xori x19, x2, -1
+00316a13 // 050  ori x20, x2, 3
+0ff0fa93 // 054  andi x21, x1, 255
+01f19b13 // 058  slli x22, x3, 31
+01f25b93 // 05c  srli x23, x4, 31
+41f25c13 // 060  srai x24, x4, 31
+00502023 // 064  sw x5, 0(x0)
+00502223 // 068  sw x5, 4(x0)
+001000a3 // 06c  sb x1, 1(x0)
+00101123 // 070  sh x1, 2(x0)
+00100c83 // 074  lb x25, 1(x0)
+00104d03 // 078  lbu x26, 1(x0)
+00201d83 // 07c  lh x27, 2(x0)
+00205e03 // 080  lhu x28, 2(x0)
+00002e83 // 084  lw x29, 0(x0)
+00318463 // 088  beq x3, x3, +8
+00000073 // 08c  ecall  (branch failed)
+00309463 // 090  bne x1, x3, +8
+00000073 // 094  ecall  (branch failed)
+0030c463 // 098  blt x1, x3, +8
+00000073 // 09c  ecall  (branch failed)
+0011d463 // 0a0  bge x3, x1, +8
+00000073 // 0a4  ecall  (branch failed)
+0011e463 // 0a8  bltu x3, x1, +8
+00000073 // 0ac  ecall  (branch failed)
+0030f463 // 0b0  bgeu x1, x3, +8
+00000073 // 0b4  ecall  (branch failed)
+00308163 // 0b8  beq x1, x3, +2
+00200f13 // 0bc  addi x30, x0, 2
+ffff0f13 // 0c0  addi x30, x30, -1
+fe0f1ee3 // 0c4  bne x30, x0, -4
+00c00fef // 0c8  jal x31, +12
+0ff0000f // 0cc  fence iorw, iorw
+00100073 // 0d0  ebreak
+001f8f67 // 0d4  jalr x30, 1(x31)
+@ff
+00000000

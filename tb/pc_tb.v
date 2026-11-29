@@ -71,10 +71,9 @@ module pc_tb;
         #1;
         check_pc(32'h0000_0000);
 
-        if (errors == 0)
-            $display("ALL TESTS PASSED");
-        else
-            $display("TESTS FAILED: %0d error(s)", errors);
+        if (errors != 0)
+            $fatal(1, "PC test failed: %0d error(s)", errors);
+        $display("PC test passed");
 
         $finish;
     end

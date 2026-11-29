@@ -20,7 +20,7 @@ module alu_tb;
         begin
             #1;
             if (result !== expected)
-                $display("FAIL | ctrl=%b a=%h b=%h result=%h expected=%h",
+                $fatal(1, "FAIL | ctrl=%b a=%h b=%h result=%h expected=%h",
                          alu_control, a, b, result, expected);
             else
                 $display("PASS | ctrl=%b a=%h b=%h result=%h",
@@ -75,7 +75,8 @@ module alu_tb;
         // Zero flag
         a = 10; b = 10; alu_control = 4'b0001;
         #1;
-        $display("ZERO TEST | result=%h zero=%b", result, zero);
+        if (result !== 32'b0 || zero !== 1'b1)
+            $fatal(1, "Zero flag failed");
 
         // Default
         a = 10; b = 20; alu_control = 4'b1111;

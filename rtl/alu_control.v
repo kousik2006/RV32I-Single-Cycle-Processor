@@ -7,15 +7,16 @@ module alu_control (
 
     always @(*) begin
         case (ALUOp)
-            3'b000: ALUControl = 4'b0000; // ADD  — Load / Store / AUIPC / ADDI
+            3'b000: ALUControl = 4'b0000; // Address and target addition
 
-            3'b001: ALUControl = 4'b0001; // SUB  — Branch
+            3'b001: ALUControl = 4'b0001; // SUB
 
-            // R-type and I-type share the same funct3 → ALUControl map.
-            // funct7 naturally handles ADD/SUB and SRL/SRA in both cases.
+            3'b100: ALUControl = 4'b1010; // Pass the LUI immediate
+
+            // For ADDI, instruction[30] is part of the immediate.
             3'b010,
             3'b011: case (funct3)
-                3'b000: ALUControl = funct7[5] ? 4'b0001 : 4'b0000; // SUB  / ADD
+                3'b000: ALUControl = ((ALUOp == 3'b010) && funct7[5]) ? 4'b0001 : 4'b0000;
                 3'b001: ALUControl = 4'b0111;                     // SLL  / SLLI
                 3'b010: ALUControl = 4'b0101;                     // SLT  / SLTI
                 3'b011: ALUControl = 4'b0110;                     // SLTU / SLTIU
